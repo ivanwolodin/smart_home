@@ -13,6 +13,7 @@ app.config.from_object(Config)
 initial_duty_cycle = load_brightness_state()
 print(f'Приложение запущено. Начальная яркость: {initial_duty_cycle}%')
 
+
 pwm_controller = initialize_pwm_controller(
     pin=app.config['LIGHT_PIN'],
     frequency=app.config['PWM_FREQUENCY'],
@@ -25,7 +26,7 @@ atexit.register(pwm_controller.cleanup)
 
 @app.route('/')
 def index():
-    initial_duty_cycle = 0
+    initial_duty_cycle = load_brightness_state()
     return render_template('index.html', initial_duty_cycle=initial_duty_cycle)
 
 

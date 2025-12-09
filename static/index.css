@@ -1,4 +1,3 @@
-/* static/index.css */
 :root {
     --primary-color: #e0c83a; /* Золотой/желтый для акцента */
     --secondary-color: #007bff; /* Синий для навигации */
@@ -131,7 +130,7 @@ body {
     text-align: center;
     font-size: 0.85em;
     border-top: 1px solid #3a3a3a;
-    width: 100%;
+    /* width: 100%; */
     margin-top: auto; 
 }
 
@@ -284,4 +283,64 @@ body {
     border: 1px dashed #444;
     border-radius: 10px;
     color: var(--text-secondary);
+}
+
+/* static/index.css (Добавьте эти стили в конец вашего файла) */
+
+/* --- Адаптивность для Шапки (Header) --- */
+
+/* Стили для экранов с шириной до 768px (планшеты и мобильные) */
+@media (max-width: 768px) {
+    .status-header {
+        /* Уменьшаем вертикальный паддинг */
+        padding: 10px 20px;
+        /* Переключаемся на flex-direction: column для мобильных */
+        flex-direction: column; 
+        align-items: flex-start; /* Выравнивание элементов по левому краю */
+    }
+
+    .status-header h1 {
+        /* Уменьшаем размер шрифта для заголовка */
+        font-size: 1.3em;
+        /* Добавляем небольшой отступ снизу */
+        margin-bottom: 10px;
+    }
+
+    .status-panel {
+        /* Панель статусов теперь занимает всю ширину */
+        width: 100%; 
+        /* Используем flex-wrap, чтобы статусы переносились на новую строку */
+        flex-wrap: wrap; 
+        /* Уменьшаем зазор между элементами */
+        gap: 10px; 
+    }
+
+    .status-item {
+        /* Элементы статуса занимают больше места, но могут переноситься */
+        flex-grow: 1; 
+        text-align: center;
+        /* Уменьшаем паддинг */
+        padding: 6px 10px;
+        font-size: 0.8em;
+        /* Минимальная ширина, чтобы не сжимались слишком сильно */
+        min-width: 100px; 
+    }
+}
+
+/* Стили для очень маленьких экранов (мобильные) */
+@media (max-width: 480px) {
+    .status-header {
+        padding: 10px 15px; /* Еще меньший паддинг */
+    }
+
+    .status-header h1 {
+        font-size: 1.2em;
+    }
+
+    .status-item {
+        /* Занимают половину ширины, чтобы было по 2 в ряд */
+        width: calc(50% - 10px); 
+        flex-grow: 0; /* Отключаем flex-grow */
+        box-sizing: border-box;
+    }
 }
