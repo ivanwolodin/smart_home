@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление Светом RPi PWM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}"> 
+</head>
+<body>
+    
+    <header class="status-header">
+        <h1>💡 Управление Raspberry Pi</h1>
+        <div class="status-panel">
+            <div class="status-item">🌡 {{ temp | default('N/A') }} °C</div>
+            <div class="status-item">💻 CPU {{ cpu | default('N/A') }}%</div>
+            <div class="status-item">🧠 RAM {{ mem | default('N/A') }}%</div>
+            <div class="status-item">⏱ {{ uptime | default('N/A') }}</div>
+        </div>
+    </header>
+    <nav class="tabs-nav-page">
+        <button class="tab-button active" data-tab="lighting">
+            <i class="fas fa-lightbulb"></i> Свет
+        </button>
+        <button class="tab-button" data-tab="alarm">
+            <i class="fas fa-clock"></i> Будильник
+        </button>
+    </nav>
+
+    <main class="main-content-card">
+        
+        <div id="lighting" class="tab-content active">
+            <div class="control-panel">
+                <h2>Управление Освещением</h2>
+                <p class="description">Панель управления Raspberry Pi</p>
+
+                <div class="light-status">
+                    <i id="lightIcon" class="fas fa-lightbulb" style="--brightness: {{ initial_duty_cycle }}%;"></i>
+                </div>
+                
+                <div class="controls">
+                    <h3>Яркость</h3>
+                    
+                    <div class="slider-group">
+                        <span class="label">Выкл</span>
+                        <input type="range" min="0" max="100" value="{{ initial_duty_cycle }}" class="slider" id="brightnessSlider">
+                        <span class="label">Вкл</span>
+                    </div>
+                    
+                    <p>Текущий уровень: <span id="brightnessValue">{{ initial_duty_cycle }}</span>%</p>
+
+                    <button id="toggleButton">
+                        {% if initial_duty_cycle > 0 %} Выключить Свет {% else %} Включить Свет {% endif %}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="alarm" class="tab-content">
+            <div class="control-panel">
+                <h2>Настройка Будильника</h2>
+                <p class="description">Здесь будут настройки для пробуждения с плавным включением света.</p>
+                <div class="alarm-settings">
+                    <p>Функция находится в разработке 🛠️</p>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+    
+    <footer class="page-footer">
+        <p>&copy; 2025 Умный Дом RPi. <span class="footer-version">v1.2</span></p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
+</body>
+</html>

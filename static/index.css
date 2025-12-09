@@ -1,0 +1,287 @@
+/* static/index.css */
+:root {
+    --primary-color: #e0c83a; /* Золотой/желтый для акцента */
+    --secondary-color: #007bff; /* Синий для навигации */
+    --background-dark: #121212; /* Более темный фон страницы */
+    --card-dark: #1e1e1e; /* Цвет карточки контента */
+    --text-light: #f0f0f0;
+    --text-secondary: #aaaaaa;
+    --slider-track: #444444;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column; /* Элементы идут сверху вниз */
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Шапка Страницы (Header) --- */
+.status-header {
+    background: #1c1c1c; /* Более темный фон для шапки статуса */
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    color: var(--text-light);
+}
+
+.status-header h1 {
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--primary-color); /* Используем акцентный цвет для заголовка */
+}
+
+.status-panel {
+    display: flex;
+    gap: 15px; /* Уменьшаем зазор, чтобы было компактнее */
+    font-size: 0.9em;
+}
+
+.status-item {
+    background: #222;
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+}
+
+/* --- Навигация Страницы (Tabs) --- */
+.tabs-nav-page {
+    display: flex;
+    justify-content: center;
+    background-color: #2a2a2a;
+    border-bottom: 1px solid #3a3a3a;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 15px 25px;
+    color: var(--text-secondary);
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button:hover {
+    color: var(--text-light);
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    font-weight: bold;
+}
+
+.tab-button i {
+    margin-right: 8px;
+}
+
+/* --- Основной Контент (Центрированная Карточка) --- */
+.main-content-card {
+    flex-grow: 1; /* Занимает все доступное пространство */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.tab-content {
+    background: var(--card-dark);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: none;
+    animation: fadeIn 0.4s;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Подвал Страницы (Footer) --- */
+.page-footer {
+    padding: 15px 20px;
+    background-color: #2a2a2a;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.85em;
+    border-top: 1px solid #3a3a3a;
+    width: 100%;
+    margin-top: auto; 
+}
+
+.page-footer p {
+    margin: 0;
+}
+
+.footer-version {
+    color: var(--text-secondary);
+    opacity: 0.7;
+    margin-left: 5px;
+}
+
+.control-panel { 
+    padding: 0;
+    width: 100%;
+}
+
+.control-panel h2 {
+    font-size: 1.5em;
+    color: var(--text-light);
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.control-panel .description {
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.controls h3 {
+    font-size: 1.3em;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+/* --- Лампочка и Статус --- */
+.light-status {
+    margin: 30px 0 40px 0;
+}
+
+#lightIcon {
+    font-size: 8rem; /* Большая иконка */
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    
+    /* Считываем яркость из JS (CSS-переменная) */
+    color: hsl(40, 100%, calc(30% + var(--brightness) * 0.5)); 
+
+
+            
+    /* Эффект свечения, который становится ярче */
+    text-shadow: 
+        0 0 10px rgba(255, 215, 0, calc(var(--brightness) * 0.015)),
+        0 0 20px rgba(255, 215, 0, calc(var(--brightness) * 0.01));
+}
+
+/* Лампочка выключена */
+#lightIcon[style*="--brightness: 0"] {
+    color: var(--text-secondary); /* Тусклый серый */
+    text-shadow: none;
+}
+
+/* --- Слайдер --- */
+.slider-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.slider-group .label {
+    font-size: 0.9em;
+    color: var(--text-secondary);
+    width: 30px;
+}
+
+.slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 10px;
+    background: var(--slider-track);
+    outline: none;
+    transition: background 0.2s;
+    border-radius: 5px;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: grab;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.slider:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    box-shadow: 0 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+#brightnessValue {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.5em;
+    margin-left: 5px;
+}
+
+/* --- Кнопка Вкл/Выкл --- */
+#toggleButton {
+    background-color: var(--primary-color);
+    color: #1e1e1e;
+    border: none;
+    padding: 12px 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    width: 100%;
+}
+
+#toggleButton:hover {
+    background-color: #e0c83a;
+}
+
+#toggleButton:active {
+    transform: scale(0.98);
+}
+
+#toggleButton.off {
+    background-color: #555;
+    color: var(--text-light);
+}
+
+#toggleButton.off:hover {
+    background-color: #666;
+}
+
+
+/* Стили для заглушки будильника */
+.alarm-settings {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px dashed #444;
+    border-radius: 10px;
+    color: var(--text-secondary);
+}
