@@ -1,5 +1,6 @@
 import json
 import os
+import time
 
 # Имя файла, в котором хранится последнее значение яркости
 STATE_FILE = 'brightness_state.json'
@@ -41,3 +42,31 @@ def save_brightness_state(duty_cycle: int):
             )
     except IOError as e:
         print(f'Ошибка при записи в файл состояния {STATE_FILE}. Причина: {e}')
+
+
+def get_system_status():
+
+    # Температура процессора (для Raspberry Pi)
+    temp = 'N/A'
+    try:
+        with open('/sys/class/thermal/thermal_zone0/temp', 'r') as f:
+            temp = int(f.read()) / 1000  # в градусах Цельсия
+    except FileNotFoundError:
+        pass
+
+    # Загрузка CPU
+    try:
+        import psutil
+    except ImportError:
+        return {
+            'temp': temp,
+            'cpu': 'N/A',
+            'mem': 'N/A',
+            'uptime': 'N/A',
+        }
+    cpu = psutil.cpu_percent(interval=0.5)
+    mem = psutil.virtual_memory().percent
+    uptime_seconds = time.time() - psutil.boot_time()
+    uptime = time.strftime('%H:%M:%S', time.gmtime(uptime_seconds))
+
+    return {'temp': temp, 'cpu': cpu, 'mem': mem, 'uptime': uptime}

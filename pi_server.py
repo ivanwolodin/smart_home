@@ -2,7 +2,11 @@ import atexit
 
 from flask import Flask, render_template, request, jsonify
 
-from states import load_brightness_state, save_brightness_state
+from states import (
+    load_brightness_state,
+    save_brightness_state,
+    get_system_status,
+)
 from pwm_controller import initialize_pwm_controller
 from config import Config
 
@@ -27,7 +31,15 @@ atexit.register(pwm_controller.cleanup)
 @app.route('/')
 def index():
     initial_duty_cycle = load_brightness_state()
-    return render_template('index.html', initial_duty_cycle=initial_duty_cycle)
+    pi_param = get_system_status()
+    return render_template(
+        'index.html',
+        initial_duty_cycle=initial_duty_cycle,
+        temp=pi_param.get('temp'),
+        cpu=pi_param.get('cpu'),
+        mem=pi_param.get('mem'),
+        uptime=pi_param.get('uptime'),
+    )
 
 
 @app.route('/set_brightness', methods=['POST'])
