@@ -122,3 +122,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Инициализация первой вкладки (на случай, если active класс не был добавлен в HTML)
     // switchTab('lighting'); // Можно включить, если нужно явно установить вкладку
 });
+
+window.addEventListener('pageshow', function(event) {
+        // Проверяем, была ли страница восстановлена из BF Cache (замороженного состояния).
+        if (event.persisted) {
+            console.log('App restored from BF Cache. Forcing reload.');
+            // Немедленная полная перезагрузка страницы
+            window.location.reload(); 
+            
+            // ИЛИ: 
+            // Вместо полной перезагрузки, можно вызвать вашу функцию 
+            // обновления данных (например, updateMyFlaskData())
+        }
+    });

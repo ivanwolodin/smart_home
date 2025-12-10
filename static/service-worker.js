@@ -4,6 +4,7 @@ const urlsToCache = [
   '/static/manifest.json',
   '/static/css/style.css', // Ваш CSS
   '/static/js/main.js',    // Ваш JS
+  '/static/js/index.js',    // Ваш JS
   '/static/images/icon-192x192.png'
   // Добавьте все критически важные статические ресурсы
 ];
