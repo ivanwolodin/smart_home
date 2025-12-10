@@ -2,7 +2,7 @@ import os
 
 
 class Config:
-    DEBUG = True
+    DEBUG = False
     PORT = 5001
     HOST = '0.0.0.0'
 
