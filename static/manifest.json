@@ -1,6 +1,6 @@
 {
-  "name": "Моё PWA на Raspberry Pi",
-  "short_name": "RPi PWA",
+  "name": "Управление лампой",
+  "short_name": "LamPi",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
