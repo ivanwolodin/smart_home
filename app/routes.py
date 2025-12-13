@@ -21,8 +21,7 @@ def setup_routes(app):
         initial_duty_cycle = load_brightness_state()
         pi_param = get_system_status()
         mqtt_client = current_app.mqtt_client
-        print(mqtt_client)
-        mqtt_status = True
+        mqtt_status = mqtt_client.is_connected()
         lamp_status = False
         return render_template(
             'index.html',
