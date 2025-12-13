@@ -82,6 +82,11 @@ def favicon():
     )
 
 
+@app.route("/offline")
+def offline():
+    return render_template("offline.html")
+
+
 if __name__ == '__main__':
     app.run(
         host=app.config['HOST'],

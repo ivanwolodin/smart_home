@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оффлайн</title>
+    <style>
+        /* Сброс стилей и базовая настройка */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .offline-page {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            transition: transform 0.3s ease;
+        }
+
+        .offline-page:hover {
+            transform: translateY(-5px);
+        }
+
+        .offline-page h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .offline-page p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 480px) {
+            .offline-page {
+                padding: 30px 20px;
+                width: 90%;
+            }
+
+            .offline-page h1 {
+                font-size: 2.5rem;
+            }
+
+            .offline-page p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-page">
+        <h1>😕 Нет соединения</h1>
+        <p>Пожалуйста, подключитесь к Wi-Fi или попробуйте позже.</p>
+    </div>
+</body>
+</html>
+
+
+

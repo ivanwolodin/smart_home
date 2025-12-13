@@ -1,6 +1,7 @@
 const CACHE_NAME = 'rpi-pwa-cache-v1';
 const urlsToCache = [
   '/', // Главная страница
+  '/offline', // <--- добавляем оффлайн-страницу
   '/static/manifest.json',
   '/static/css/style.css', // Ваш CSS
   '/static/js/main.js',    // Ваш JS
@@ -20,17 +21,18 @@ self.addEventListener('install', event => {
   );
 });
 
-// Запрос: Обслуживание из кэша, если доступно
+
 self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request)
       .then(response => {
-        // Ответ найден в кэше
         if (response) {
           return response;
         }
-        // Продолжить выполнение запроса (запрос по сети)
-        return fetch(event.request);
+        return fetch(event.request)
+          .catch(() => {
+            return caches.match('/offline');
+          });
       })
   );
 });
