@@ -39,7 +39,9 @@ def setup_routes(app):
             # Логика проверки и сохранения
             if 0 <= duty_cycle <= 100:
                 mqtt_client = current_app.mqtt_client
-                payload = json.dumps({'brightness': duty_cycle})
+                # payload = json.dumps({'brightness': duty_cycle})
+
+                payload = str(duty_cycle)
 
                 # Публикация сообщения
                 mqtt_client.publish(
