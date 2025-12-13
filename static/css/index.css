@@ -31,6 +31,7 @@ body {
     top: 0;
     z-index: 5;
     color: var(--text-light);
+    gap: 10px;
 }
 
 .status-header h1 {
@@ -44,6 +45,36 @@ body {
     display: flex;
     gap: 15px; /* Уменьшаем зазор, чтобы было компактнее */
     font-size: 0.9em;
+}
+
+.status-indicators {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+    padding-bottom: 20px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    gap: 5px;
+}
+
+.indicator-circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    background-color: red; /* default */
+}
+
+.indicator-circle.green {
+    background-color: #4CAF50;
+}
+
+.indicator-circle.red {
+    background-color: #F44336;
 }
 
 .status-item {

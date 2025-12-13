@@ -1,4 +1,5 @@
 import threading
+import time
 import json
 import paho.mqtt.client as mqtt
 from app.config import Config
@@ -28,10 +29,17 @@ def start_mqtt():
     client.username_pw_set(Config.MQTT_USERNAME, Config.MQTT_PASSWORD)
     client.on_connect = on_connect
     client.on_message = on_message
-    client.connect(Config.MQTT_BROKER, Config.MQTT_PORT, 60)
 
-    # Запускаем MQTT в отдельном потоке, чтобы не блокировать Flask
-    thread = threading.Thread(target=client.loop_forever)
+    def mqtt_loop():
+        while True:
+            try:
+                client.connect(Config.MQTT_BROKER, Config.MQTT_PORT, 60)
+                client.loop_forever()
+            except Exception as e:
+                print(f'Не удалось подключиться к MQTT: {e}')
+                time.sleep(5)  # ждем 5 секунд перед новой попыткой
+
+    thread = threading.Thread(target=mqtt_loop)
     thread.daemon = True
     thread.start()
 

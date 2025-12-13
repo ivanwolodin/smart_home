@@ -13,6 +13,16 @@
     
     <header class="status-header">
         <h1>💡 Управление Raspberry Pi</h1>
+        <div class="status-indicators">
+            <div class="status-indicator">
+                MQTT: 
+                <span class="indicator-circle {{ 'green' if mqtt_status else 'red' }}"></span>
+            </div>
+            <div class="status-indicator">
+                Лампа: 
+                <span class="indicator-circle {{ 'green' if lamp_status else 'red' }}"></span>
+            </div>
+        </div>
         <div class="status-panel">
             <div class="status-item">🌡 {{ temp | default('N/A') }} °C</div>
             <div class="status-item">💻 CPU {{ cpu | default('N/A') }}%</div>

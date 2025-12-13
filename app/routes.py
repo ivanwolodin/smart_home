@@ -20,6 +20,10 @@ def setup_routes(app):
     def index():
         initial_duty_cycle = load_brightness_state()
         pi_param = get_system_status()
+        mqtt_client = current_app.mqtt_client
+        print(mqtt_client)
+        mqtt_status = True
+        lamp_status = False
         return render_template(
             'index.html',
             initial_duty_cycle=initial_duty_cycle,
@@ -27,6 +31,8 @@ def setup_routes(app):
             cpu=pi_param.get('cpu'),
             mem=pi_param.get('mem'),
             uptime=pi_param.get('uptime'),
+            mqtt_status=mqtt_status,
+            lamp_status=lamp_status,
         )
 
     @app.route('/set_brightness', methods=['POST'])
