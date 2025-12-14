@@ -2,9 +2,9 @@ import json
 import os
 import time
 
-# Имя файла, в котором хранится последнее значение яркости
+# TODO: перенести в конфигурационный файл
+# TODO: убрать принты в лог, настроить логирование
 STATE_FILE = 'brightness_state.json'
-# Яркость по умолчанию, если файл не найден или пуст
 DEFAULT_BRIGHTNESS = 0
 
 
@@ -17,7 +17,6 @@ def load_brightness_state() -> int:
         try:
             with open(STATE_FILE, 'r') as f:
                 state = json.load(f)
-                # Проверяем, что значение корректно, и возвращаем его
                 return state.get('duty_cycle', DEFAULT_BRIGHTNESS)
         except (IOError, json.JSONDecodeError) as e:
             print(
@@ -45,8 +44,6 @@ def save_brightness_state(duty_cycle: int):
 
 
 def get_system_status():
-
-    # Температура процессора (для Raspberry Pi)
     temp = 'N/A'
     try:
         with open('/sys/class/thermal/thermal_zone0/temp', 'r') as f:
@@ -54,7 +51,6 @@ def get_system_status():
     except FileNotFoundError:
         pass
 
-    # Загрузка CPU
     try:
         import psutil
     except ImportError:

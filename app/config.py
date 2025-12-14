@@ -1,6 +1,7 @@
 import os
 
 
+# TODO: перенести в конфигурационный файл
 class Config:
     DEBUG = False
     PORT = 5001
