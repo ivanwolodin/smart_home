@@ -73,7 +73,6 @@ def setup_routes(app):
             print(f'Ошибка при обработке запроса /set_brightness: {e}')
             return jsonify({'status': 'error', 'message': str(e)}), 500
 
-    # Маршрут для favicon.ico
     @app.route('/favicon.ico')
     def favicon():
         return send_from_directory(

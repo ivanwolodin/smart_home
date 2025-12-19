@@ -1,11 +1,8 @@
-# app/__init__.py
-
 from flask import Flask
 from .config import Config
 
 
 def create_app(config_class=Config):
-    """Фабричная функция для создания экземпляра Flask."""
     app = Flask(
         __name__, static_folder='../static', template_folder='../templates'
     )
@@ -18,7 +15,7 @@ def create_app(config_class=Config):
 
     # 2. Здесь можно инициализировать другие расширения, такие как базы данных, логирование и т.д.
 
-    # 3. Запуск MQTT (запуск его здесь или в run.py зависит от его реализации)
+    # 3. Запуск MQTT 
     # Если start_mqtt не зависит от app, его можно оставить в run.py
 
     return app
