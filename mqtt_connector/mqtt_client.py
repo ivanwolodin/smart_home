@@ -35,12 +35,17 @@ def start_mqtt():
     client.username_pw_set(Config.MQTT_USERNAME, Config.MQTT_PASSWORD)
     client.on_connect = on_connect
     client.on_message = on_message
-    client.on_publish = on_publish   # Добавьте для логов
+    
+    # Автоматически переподключаться при разрыве
+    client.reconnect_delay_set(min_delay=1, max_delay=120)
 
-    # client.connect_async не блокирует поток, если брокер временно недоступен
-    client.connect(Config.MQTT_BROKER, Config.MQTT_PORT, 60)
-
-    # loop_start() сам создает фоновый поток, threading.Thread не нужен!
-    client.loop_start()
+    try:
+        # Используем connect_async, чтобы Flask не завис при старте, если брокер упал
+        client.connect_async(Config.MQTT_BROKER, Config.MQTT_PORT, 60)
+        # loop_start() сам создает поток и управляет переподключениями
+        client.loop_start() 
+        logger.info("MQTT loop started")
+    except Exception as e:
+        logger.error(f"Ошибка инициализации MQTT: {e}")
 
     return client
