@@ -1,5 +1,9 @@
 from flask import Flask
 from .config import Config
+from .controller_state import LampState
+from .mqtt_client import start_mqtt
+
+from .routes import main_bp
 
 
 def create_app(config_class=Config):
@@ -8,14 +12,13 @@ def create_app(config_class=Config):
     )
     app.config.from_object(config_class)
 
-    # 1. Регистрация маршрутов
-    from .routes import setup_routes
+    # Инициализируем компоненты в контексте app
+    app.lamp_state = LampState(timeout=30)
 
-    setup_routes(app)
+    # Допустим, клиент создается где-то в mqtt_manager.py
+    app.mqtt_client = start_mqtt()
 
-    # 2. Здесь можно инициализировать другие расширения, такие как базы данных, логирование и т.д.
-
-    # 3. Запуск MQTT
-    # Если start_mqtt не зависит от app, его можно оставить в run.py
+    # Регистрация маршрутов через Blueprint
+    app.register_blueprint(main_bp)
 
     return app
