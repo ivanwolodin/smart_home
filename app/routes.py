@@ -63,10 +63,15 @@ def set_brightness():
 
         duty_cycle = int(duty_cycle)
 
-        current_app.mqtt_client.publish(
-            topic='lamp/brightness', payload=str(duty_cycle), qos=1
-        )
+        mqtt_client = current_app.mqtt_client
+        # payload = json.dumps({'brightness': duty_cycle})
 
+        payload = str(duty_cycle)
+
+        # Публикация сообщения
+        mqtt_client.publish(
+            topic='lapm/brightness', payload=payload, qos=1
+        )
         save_brightness_state(duty_cycle)
         return jsonify({'status': 'success', 'brightness': duty_cycle})
 
