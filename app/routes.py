@@ -7,7 +7,7 @@ from flask import (
     current_app,
     send_from_directory,
 )
-from .states import (
+from .global_states_controller import (
     load_brightness_state,
     save_brightness_state,
     get_system_status,
@@ -22,13 +22,15 @@ def index():
     pi_stats = get_system_status()
 
     mqtt_client = current_app.mqtt_client
-    lamp_state = current_app.lamp_state
+    
+    # TODO: придумать как получать состояние лампы
+    lamp_state = True  # current_app.lamp_state
 
     return render_template(
         'index.html',
         initial_duty_cycle=initial_brightness,
         mqtt_status=mqtt_client.is_connected(),
-        lamp_status=lamp_state.is_online,
+        lamp_status=lamp_state,
         **pi_stats,
     )
 
@@ -53,7 +55,6 @@ def set_brightness():
 
         duty_cycle = int(duty_cycle)
 
-        # Публикация в MQTT
         current_app.mqtt_client.publish(
             topic='lamp/brightness', payload=str(duty_cycle), qos=1
         )

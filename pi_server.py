@@ -1,10 +1,7 @@
 from app import create_app
-from app.states import load_brightness_state
-from app.mqtt_client import start_mqtt
+from app.global_states_controller import load_brightness_state
 
 app = create_app()
-
-app.mqtt_client = start_mqtt()
 
 initial_duty_cycle = load_brightness_state()
 print(f'Приложение запущено. Начальная яркость: {initial_duty_cycle}%')
