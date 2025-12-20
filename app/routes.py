@@ -12,6 +12,8 @@ from .global_states_controller import (
     save_brightness_state,
     get_system_status,
 )
+from app.logger import logger
+
 
 main_bp = Blueprint('main', __name__)
 
@@ -22,7 +24,11 @@ def index():
     pi_stats = get_system_status()
 
     mqtt_client = current_app.mqtt_client
-    
+    mqtt_status = mqtt_client.is_connected()
+
+    if not mqtt_status:
+        logger.error('Not connected to mqtt')
+
     # TODO: придумать как получать состояние лампы
     lamp_state = True  # current_app.lamp_state
 
@@ -37,12 +43,14 @@ def index():
 
 @main_bp.route('/set_brightness', methods=['POST'])
 def set_brightness():
-    """Обрабатывает AJAX-запрос для изменения яркости."""
     try:
         data = request.get_json() or {}
         duty_cycle = data.get('duty_cycle')
 
         if duty_cycle is None or not (0 <= int(duty_cycle) <= 100):
+            logger.error(
+                'Failed to set brightness Invalid duty cycle (0-100 required)'
+            )
             return (
                 jsonify(
                     {
@@ -63,7 +71,7 @@ def set_brightness():
         return jsonify({'status': 'success', 'brightness': duty_cycle})
 
     except Exception as e:
-        current_app.logger.error(f'Brightness update error: {e}')
+        logger.error(f'Brightness update error: {e}')
         return (
             jsonify({'status': 'error', 'message': 'Internal server error'}),
             500,

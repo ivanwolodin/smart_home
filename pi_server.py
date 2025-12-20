@@ -1,10 +1,14 @@
 from app import create_app
 from app.global_states_controller import load_brightness_state
+from app.logger import logger
+
 
 app = create_app()
 
 initial_duty_cycle = load_brightness_state()
-print(f'Приложение запущено. Начальная яркость: {initial_duty_cycle}%')
+
+logger.info('Flask server started')
+logger.info('Brightness value = {}', initial_duty_cycle)
 
 
 if __name__ == '__main__':
