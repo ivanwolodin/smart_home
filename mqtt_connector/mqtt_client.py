@@ -26,23 +26,21 @@ def on_message(client, userdata, msg):
         logger.error(f'Ошибка обработки MQTT сообщения: {e}')
 
 
+def on_publish(client, userdata, mid):
+    logger.info(f'Сообщение с ID {mid} успешно доставлено на брокер')
+
+
 def start_mqtt():
     client = mqtt.Client()
     client.username_pw_set(Config.MQTT_USERNAME, Config.MQTT_PASSWORD)
     client.on_connect = on_connect
     client.on_message = on_message
+    client.on_publish = on_publish   # Добавьте для логов
 
-    def mqtt_loop():
-        while True:
-            try:
-                client.connect(Config.MQTT_BROKER, Config.MQTT_PORT, 60)
-                client.loop_forever()
-            except Exception as e:
-                logger.error(f'Не удалось подключиться к MQTT: {e}')
-                time.sleep(5)  # ждем 5 секунд перед новой попыткой
+    # client.connect_async не блокирует поток, если брокер временно недоступен
+    client.connect(Config.MQTT_BROKER, Config.MQTT_PORT, 60)
 
-    thread = threading.Thread(target=mqtt_loop)
-    thread.daemon = True
-    thread.start()
+    # loop_start() сам создает фоновый поток, threading.Thread не нужен!
+    client.loop_start()
 
     return client
