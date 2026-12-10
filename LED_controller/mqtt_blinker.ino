@@ -2,8 +2,8 @@
 #include <PubSubClient.h>
 
 // ===== НАСТРОЙКИ WIFI =====
-const char* ssid = "izba";
-const char* password = "Universum13!";
+const char* ssid = "";
+const char* password = "";
 
 // ===== НАСТРОЙКИ MQTT =====
 const char* mqtt_server = "raspberrypi2.local";
