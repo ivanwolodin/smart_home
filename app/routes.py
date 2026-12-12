@@ -83,6 +83,66 @@ def set_brightness():
         )
 
 
+@main_bp.route('/api/matrix', methods=['POST'])
+def set_matrix():
+    try:
+        data = request.get_json(silent=True) or {}
+        pixels = data.get('pixels')
+
+        # Проверяем формат сообщения
+        if not isinstance(pixels, str) or len(pixels) != 128:
+            return jsonify({
+                'status': 'error',
+                'message': 'Expected exactly 128 pixels'
+            }), 400
+
+        # Допустимые значения: 0, 1, 2, 3
+        if any(pixel not in '0123' for pixel in pixels):
+            return jsonify({
+                'status': 'error',
+                'message': 'Invalid pixel values'
+            }), 400
+
+        mqtt_client = current_app.mqtt_client
+
+        if not mqtt_client.is_connected():
+            logger.error('Failed to publish matrix: MQTT disconnected')
+            return jsonify({
+                'status': 'error',
+                'message': 'MQTT disconnected'
+            }), 503
+
+        # Публикуем матрицу целиком
+        result = mqtt_client.publish(
+            topic='home/matrix/set',
+            payload=pixels,
+            qos=1,
+            retain=True
+        )
+
+        if result.rc != 0:
+            logger.error(f'Matrix MQTT publish error: {result.rc}')
+            return jsonify({
+                'status': 'error',
+                'message': 'MQTT publish failed'
+            }), 503
+
+        logger.info(f'LED matrix published: {pixels}')
+
+        return jsonify({
+            'status': 'success',
+            'pixels': 128
+        })
+
+    except Exception as e:
+        logger.error(f'Matrix update error: {e}')
+
+        return jsonify({
+            'status': 'error',
+            'message': 'Internal server error'
+        }), 500
+
+
 @main_bp.route('/favicon.ico')
 def favicon():
     return send_from_directory(
