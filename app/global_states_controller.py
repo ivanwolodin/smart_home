@@ -2,6 +2,9 @@ import json
 import os
 import time
 
+from pathlib import Path
+from flask import current_app
+
 # TODO: перенести в конфигурационный файл
 # TODO: убрать принты в лог, настроить логирование
 STATE_FILE = 'brightness_state.json'
@@ -66,3 +69,56 @@ def get_system_status():
     uptime = time.strftime('%H:%M:%S', time.gmtime(uptime_seconds))
 
     return {'temp': temp, 'cpu': cpu, 'mem': mem, 'uptime': uptime}
+
+
+# ===== LED MATRIX STATE =====
+
+MATRIX_SIZE = 128
+
+
+def get_matrix_state_path():
+    path = Path(current_app.instance_path) / 'matrix_state.txt'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def load_matrix_state():
+    path = get_matrix_state_path()
+
+    try:
+        pixels = path.read_text(encoding='ascii').strip()
+
+        if len(pixels) != MATRIX_SIZE:
+            raise ValueError('Invalid matrix state length')
+
+        if any(pixel not in '0123' for pixel in pixels):
+            raise ValueError('Invalid matrix state values')
+
+    except FileNotFoundError:
+        pixels = '0' * MATRIX_SIZE
+
+    except (ValueError, OSError):
+        pixels = '0' * MATRIX_SIZE
+
+    # Преобразуем строку в двумерный массив 8x16
+    matrix = [
+        [int(pixel) for pixel in pixels[row * 16:(row + 1) * 16]]
+        for row in range(8)
+    ]
+
+    return matrix
+
+
+def save_matrix_state(pixels):
+    if not isinstance(pixels, str) or len(pixels) != MATRIX_SIZE:
+        raise ValueError('Invalid matrix size')
+
+    if any(pixel not in '0123' for pixel in pixels):
+        raise ValueError('Invalid matrix values')
+
+    path = get_matrix_state_path()
+    temp_path = path.with_suffix('.tmp')
+
+    # Сначала записываем временный файл, затем заменяем основной
+    temp_path.write_text(pixels, encoding='ascii')
+    temp_path.replace(path)

@@ -11,6 +11,8 @@ from .global_states_controller import (
     load_brightness_state,
     save_brightness_state,
     get_system_status,
+    load_matrix_state,
+    save_matrix_state,
 )
 from app.logger import logger
 
@@ -21,6 +23,7 @@ main_bp = Blueprint('main', __name__)
 @main_bp.route('/')
 def index():
     initial_brightness = load_brightness_state()
+    initial_matrix = load_matrix_state()
     pi_stats = get_system_status()
 
     mqtt_client = current_app.mqtt_client
@@ -37,6 +40,7 @@ def index():
         initial_duty_cycle=initial_brightness,
         mqtt_status=mqtt_client.is_connected(),
         lamp_status=lamp_state,
+        initial_matrix=initial_matrix,
         **pi_stats,
     )
 
@@ -88,7 +92,7 @@ def set_matrix():
     try:
         data = request.get_json(silent=True) or {}
         pixels = data.get('pixels')
-
+        save_matrix_state(pixels)
         # Проверяем формат сообщения
         if not isinstance(pixels, str) or len(pixels) != 128:
             return jsonify({

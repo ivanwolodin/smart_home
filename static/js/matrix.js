@@ -23,9 +23,18 @@
         3: 'синий'
     };
 
-    const matrix = Array.from(
-        { length: ROWS },
-        () => Array(COLS).fill(0)
+    const initialMatrix = window.INITIAL_MATRIX || [];
+
+    const matrix = Array.from({ length: ROWS }, (_, row) =>
+
+        Array.from({ length: COLS }, (_, col) => {
+
+            const value = Number(initialMatrix[row]?.[col] ?? 0);
+
+            return Number.isInteger(value) && value >= 0 && value <= 3
+                ? value
+                : 0;
+        })
     );
 
     let currentColor = 1;
@@ -53,10 +62,21 @@
             led.dataset.row = row;
             led.dataset.col = col;
             led.dataset.color = 0;
+            const value = matrix[row][col];
 
+            led.dataset.color = value;
+
+            if (value !== 0) {
+                led.classList.add('is-on');
+
+                led.style.setProperty(
+                    '--led-color',
+                    COLORS[value]
+                );
+            }
             led.setAttribute(
                 'aria-label',
-                `Ряд ${row + 1}, столбец ${col + 1}: выключен`
+                `Ряд ${row + 1}, столбец ${col + 1}: ${COLOR_NAMES[value]}`
             );
 
             grid.appendChild(led);
